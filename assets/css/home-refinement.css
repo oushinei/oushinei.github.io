@@ -1,0 +1,21 @@
+/* Homepage refinement, September 2026. Loaded after the existing theme. */
+.preview-page .home-hero h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.1; }
+.home-name { white-space: nowrap; }
+.preview-page .preview-academic h2 { font-size: clamp(1.8rem, 3vw, 2.25rem); }
+.preview-publications a, .preview-news a { color: #21392f !important; text-decoration-color: #a4b2a8; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.preview-publications a:hover, .preview-news a:hover { color: #80502f !important; text-decoration-color: currentColor; }
+.publication-authors { display: block; margin: .35rem 0 .15rem; color: #59645c; font-size: .9rem; }
+.preview-page a:focus-visible { outline: 2px solid #965a31; outline-offset: 5px; }
+.preview-page .home-hero a:focus-visible { outline-color: #fffaf0; }
+.preview-page .focus-card { animation: none; }
+.preview-page .focus-card:hover { transform: none; box-shadow: none; background: #f3f4ee; }
+@media (max-width:700px) {
+  .preview-page .preview-nav { flex-wrap: wrap; gap: .5rem; padding-top: .8rem; padding-bottom: .8rem; }
+  .preview-page .preview-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .preview-page .preview-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .preview-page .home-hero { padding: 2rem 1.25rem; }
+  .preview-page .home-hero h1 { font-size: clamp(1.8rem, 7.5vw, 2.8rem); }
+  .preview-page .home-hero__actions { flex-wrap: wrap; }
+  .preview-page .preview-contact a { overflow-wrap: anywhere; max-width: 100%; }
+  html { scroll-padding-top: 8rem; }
+}
