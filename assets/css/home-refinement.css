@@ -9,6 +9,12 @@
 .preview-page .home-hero a:focus-visible { outline-color: #fffaf0; }
 .preview-page .focus-card { animation: none; }
 .preview-page .focus-card:hover { transform: none; box-shadow: none; background: #f3f4ee; }
+.preview-page .preview-contact { background: #21392f; color: #edf1e9; }
+.preview-page .preview-contact h2 { color: #fffaf0; }
+.preview-page .preview-contact .eyebrow { color: #e09a63; }
+.preview-page .preview-contact a { background: #e09a63; color: #21392f; }
+.preview-page .preview-contact a:hover { background: #edb184; color: #21392f; }
+.preview-page .preview-contact a:focus-visible { outline-color: #fffaf0; }
 @media (max-width:700px) {
   .preview-page .preview-nav { flex-wrap: wrap; gap: .5rem; padding-top: .8rem; padding-bottom: .8rem; }
   .preview-page .preview-links { display: flex; gap: 1rem; flex-wrap: wrap; }
