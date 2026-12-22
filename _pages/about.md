@@ -15,6 +15,46 @@ author_profile: false
 .preview-page .preview-news span, .preview-page .preview-publications li>span { color:#94512a; }
 .preview-page .preview-publications li p, .preview-page .preview-news a { min-width:0; overflow-wrap:anywhere; }
 .preview-page .preview-contact a { color:#21392f !important; }
+.preview-page .preview-publications li a,
+.preview-page .preview-news li a { text-wrap: pretty; }
+.preview-page .preview-publications li a { display: inline-block; text-wrap: balance; line-height: 1.45; }
+.preview-page .preview-publications li,
+.preview-page .preview-news li { margin: 0; }
+.preview-page .publication-authors { margin: .4rem 0 .1rem; }
+.preview-page .preview-timeline time,
+.preview-page .preview-lower .entry-date,
+.preview-page .preview-news span,
+.preview-page .preview-publications li > span {
+  color: #94512a; font-size: .875rem; font-variant-numeric: tabular-nums;
+}
+.preview-page .preview-lower h2 {
+  font-size: clamp(1.7rem, 2.55vw, 2rem); text-wrap: balance;
+}
+.preview-page .preview-lower li {
+  margin: 0; line-height: 1.5; padding: 1rem 0; text-wrap: pretty;
+}
+.preview-page .preview-lower .entry-date {
+  display: block; margin-bottom: .25rem; font-weight: 600;
+}
+@media (min-width: 701px) {
+  .preview-page .preview-lower { grid-template-columns: 1fr 1fr; gap: 0 3rem; }
+}
+@supports (grid-template-rows: subgrid) {
+ @media (min-width: 701px) {
+  .preview-page .preview-lower > div { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; }
+  .preview-page .preview-lower ul { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+ }
+}
+@media (max-width: 700px) {
+  .preview-page .preview-links { justify-content: space-between; width: 100%; }
+  .preview-page .preview-nav { gap: .15rem; padding-bottom: .35rem; }
+  .preview-page .home-hero__actions { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.6rem; }
+  .preview-page .home-hero__actions .home-button { grid-column: 1 / -1; justify-self: start; margin: 0; }
+  .preview-page .home-hero__actions .home-link { display: inline-flex; justify-self: start; align-items: center; min-height: 44px; }
+  .preview-page .home-hero__portrait { justify-self: center; width: 100%; }
+  .preview-page .home-hero__copy { min-width: 0; }
+  .preview-page .home-hero h1 { font-size: clamp(1.9rem, 9.8vw, 2.8rem); }
+}
 </style>
 
 <section class="home-hero"><div class="home-hero__copy"><p class="eyebrow">Consumer behavior · food · better choices</p><h1>Hello, I’m <span class="home-name">Zining Wang.</span></h1><p class="home-hero__lede">I study how people make food choices and how marketing can encourage healthier, more sustainable eating.</p><p class="home-hero__meta">Associate Professor · College of Economics and Management<br>Hefei Normal University · Hefei, China</p><p class="home-hero__actions"><a class="home-button" href="#research">Explore my research</a><a class="home-link" href="#news">News</a><a class="home-link" href="#contact">Let’s talk →</a></p></div><div class="home-hero__portrait"><img src="/images/portrait-home.png" alt="Portrait of Zining Wang"></div></section>
@@ -58,6 +98,6 @@ author_profile: false
 
 <section class="preview-academic"><p class="eyebrow">Academic journey</p><h2>Education &amp; appointments</h2><div class="preview-timeline"><div><time>2026 — present</time><p><strong>Associate Professor</strong><br>College of Economics and Management, <a href="https://jjyglxy.hfnu.edu.cn/info/1262/28251.htm" hreflang="zh">Hefei Normal University</a>, Hefei, China</p></div><div><time>2024 — 2026</time><p><strong>Doctor of Commerce</strong><br>Graduate School of Commerce, Chuo University, Tokyo, Japan</p></div><div><time>2022 — 2024</time><p><strong>Master of Commerce</strong><br>Graduate School of Commerce, Chuo University, Tokyo, Japan</p></div><div><time>2016 — 2020</time><p><strong>Bachelor of Engineering</strong><br>College of Aerospace and Civil Engineering, Harbin Engineering University, Harbin, China</p></div></div></section>
 
-<section class="preview-split preview-lower"><div><p class="eyebrow">Conferences</p><h2>Conversations in the field</h2><ul class="preview-plain"><li>Society for Consumer Psychology Annual Conference, 2025</li><li>Japan Association for Consumer Studies, 2024</li><li>EuroSense, 2024</li><li>ACR Asia-Pacific Conference, 2024</li></ul></div><div><p class="eyebrow">Recognition</p><h2>Honors &amp; funding</h2><ul class="preview-plain"><li>Excellence Award, JACS Paper Proposal Award, Dec 2024</li><li>Academic Support Scholarship, Chuo University, Jul 2024</li><li>JST SPRING Program Research Fellow, Apr 2024 – Mar 2026</li><li>Outstanding Master’s Graduate, Chuo University, Mar 2024</li></ul></div></section>
+<section class="preview-split preview-lower"><div><p class="eyebrow">Conferences</p><h2>Conversations in the field</h2><ul class="preview-plain"><li><span class="entry-date">2025</span>Society for Consumer Psychology Annual Conference</li><li><span class="entry-date">2024</span>Japan Association for Consumer Studies</li><li><span class="entry-date">2024</span>EuroSense</li><li><span class="entry-date">2024</span>ACR Asia-Pacific Conference</li></ul></div><div><p class="eyebrow">Recognition</p><h2>Honors &amp; funding</h2><ul class="preview-plain"><li><span class="entry-date">Dec 2024</span>Excellence Award, JACS Paper Proposal Award</li><li><span class="entry-date">Jul 2024</span>Academic Support Scholarship, Chuo University</li><li><span class="entry-date">Apr 2024 – Mar 2026</span>JST SPRING Program Research Fellow</li><li><span class="entry-date">Mar 2024</span>Outstanding Master’s Graduate, Chuo University</li></ul></div></section>
 
 <section class="preview-contact" id="contact"><p class="eyebrow">Start a conversation</p><h2>Interested in food, behavior, or better choices?</h2><p>If you’d like to discuss research or explore a collaboration, I’d be happy to hear from you.</p><a href="mailto:wangzining@hfnu.edu.cn">wangzining@hfnu.edu.cn</a></section>
