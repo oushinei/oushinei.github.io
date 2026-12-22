@@ -1,7 +1,7 @@
 ---
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="mist" data-layout="wide">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +10,7 @@
     <meta name="description" content="Zining Wang is an Associate Professor at Hefei Normal University studying consumer behavior, food marketing, and sustainable food choices.">
     <style>html { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: 5.5rem; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }</style>
     <link rel="stylesheet" href="{{ '/assets/css/home-refinement.css' | relative_url }}?v=20260910-contact">
+    <link rel="stylesheet" href="{{ '/assets/css/home-palette.css' | relative_url }}?v=mist-apricot-1">
   </head>
   <body class="preview-page">
     <nav class="preview-nav" aria-label="Primary">
@@ -19,5 +20,31 @@
     <main class="preview-main" id="top">{{ content }}</main>
     <footer class="preview-footer">© Zining Wang · Hefei, China</footer>
 
+    <div lang="zh-CN" id="chooser" role="group" aria-label="页面配色">
+     <div id="options">
+      <button data-choice="mist" aria-pressed="true" style="--dot:#698bab">雾蓝</button>
+      <button data-choice="apricot" aria-pressed="false" style="--dot:#b96a45">暖杏</button>
+     </div>
+     <button id="collapse" aria-label="收起配色选择" aria-controls="options" aria-expanded="true">
+     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+     </button>
+    </div>
+    <script>
+    const chooser=document.getElementById('chooser'), collapse=document.getElementById('collapse');
+    const buttons=[...chooser.querySelectorAll('[data-choice]')];
+    function pick(key){
+     const section=[...document.querySelectorAll('main section')].filter(el=>el.getBoundingClientRect().top<innerHeight/2).at(-1);
+     const top=section?.getBoundingClientRect().top;
+     document.documentElement.dataset.palette=key;
+     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===key)));
+     if(section&&scrollY>100)window.scrollBy({top:section.getBoundingClientRect().top-top,behavior:'instant'});
+    }
+    buttons.forEach(btn=>btn.onclick=()=>pick(btn.dataset.choice));
+    collapse.onclick=()=>{
+     const closed=chooser.classList.toggle('closed');
+     collapse.setAttribute('aria-expanded',String(!closed));
+     collapse.setAttribute('aria-label',closed?'展开配色选择':'收起配色选择');
+    };
+    </script>
   </body>
 </html>
